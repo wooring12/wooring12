@@ -7,7 +7,7 @@
 
 # Yurim Oh (`@wooring12`)
 
-**AI Platform & LLM DevOps Engineer** — *设计可运维的本地部署 LLM 基础设施，以及贯通 AI CI/CD、代码安全、自动评审、QA 验证与议题治理的 Agentic SDLC 工具链。*
+**AI Platform & LLM DevOps Engineer** — *设计可运维的本地 LLM 基础设施，并以代码库验证流水线为核心构建 DevOps，让 AI Agent 在 AI SDLC 中稳定操作并验证代码。*
 
 [Blog](https://wooring12.github.io) · [LinkedIn](https://www.linkedin.com/in/yurim-oh-225001285/)
 
@@ -21,22 +21,22 @@
 
 我从数据分析、机器学习、神经网络与图像自回归/生成模型（GAN、VAE、DDPM）起步，经由自然语言处理与 Transformer 深入研究生阶段的轻量化医学影像分割与知识增强 LLM 研究。目前在企业一线负责**本地/物理隔离 AI 基础设施与 AX Agent 开发**，同时系统夯实操作系统、网络、数据库、安全与 CI/CD 等传统 IT 根基。
 
-当前最核心的方向是 **LLM DevOps 与 Agentic SDLC**：将开源权重模型服务与 AI CI/CD、自动化代码安全门禁、多 Agent 交叉代码评审、QA 验证闭环以及议题驱动治理贯通为一体。
+当前最核心的方向是 **LLM DevOps 与 AI SDLC**：并非简单堆砌 Git 或 CI/CD 工具，而是**以代码库验证流水线为基准构建 DevOps**，让编码 Agent 能够准确理解仓库、安全修改，并通过自动化安全门禁、代码评审、QA 闭环与议题验证证据来证明每一次变更。
 
 ### 工程理念
 
 - **架构设计与问题拆解重于代码生成速度。** 在 AI 辅助编程已能快速生成后端、前端、数据库与网关的时代，单纯“写出来”不再构成壁垒；真正决定系统生命力的是问题定义、边界划分与数据流设计。
-- **用工具约束 Agent，而非凭感觉使用。** 驾驭编码 Agent 靠的不是更长的提示词，而是围绕它构建护栏——统一 Harness、密钥隔离、调用图影响面分析、多 Agent 交叉评审与沙箱 QA，确保合并前每次变更均可验证。
-- **把 AI CI/CD、安全检查与议题管理闭环起来。** 只有与密钥/泄漏扫描、SBOM 与漏洞修复、可复现 QA 以及“无验证证据不关闭”的议题追踪结合，AI 产出的代码才能在生产环境中长期演进。
+- **以代码库验证流水线为基准构建 DevOps。** 在 AI SDLC 中，DevOps 不是工具清单，而是让 Agent 安全修改真实代码库的验证体系：每次变更都必须经过调用图影响面分析、安全泄漏门禁、分级沙箱 QA 与可复现的 GitOps 发布。
+- **用工具与验证证据约束 Agent。** 通过统一 Harness、密钥隔离、多 Agent 交叉代码评审，以及“无复现验证证据不关闭”的议题治理，从结构上保障 Agent 产出的可靠性。
 - **可运维的平台重于演示。** 在受监管的物理隔离环境中，模型权重、容器镜像与部署流水线都必须支持小团队可复现、可观测与可审计的运维。
 
-### LLM DevOps & Agentic SDLC 核心范围
+### LLM DevOps & AI SDLC 核心范围
 
-- **模型服务与供应链安全** — 物理隔离开源权重模型引入（`vLLM`、`SGLang`、`KServe`）、容器镜像漏洞修复、`SBOM`/`AI-BOM`（CycloneDX）与 GPU Operator 运维。
-- **AI CI/CD 与 GitOps** — 基于 `Jenkins (JCasC)`、`Argo CD`、`GitLab`、`Harbor` 的自动化发布，以及从业务 SR/议题到编码、校验、部署的 Agent 流水线。
-- **代码安全检查与泄漏门禁** — pre-commit 与 CI 阶段密钥/隐私/本地路径自动检测（`gitleaks`、Fail-Closed 打包校验）、加密密钥保险库与最小权限访问控制。
-- **Agent 代码评审与 QA 自动化** — 多 Agent 交叉代码评审、调用图影响面验证（`code-impact`）、冒烟 → 集成 → 沙箱分级 QA 以及 LLM-as-a-Judge 评测框架。
-- **议题治理与可观测性** — 在自建 Git（`GitLab`/`Gitea`）中将议题、提交与验证证据绑定管理，并配套 LLM 网关路由及会话/工具调用级审计日志（`agent-console`）。
+- **以代码库验证为核心的 AI CI/CD** — 围绕代码库验证流水线搭建 CI/CD 与 GitOps，确保 Agent 修改通过影响面分析、安全门禁与自动测试后才进入发布（`Jenkins JCasC`、`Argo CD`、`Harbor`）。
+- **Agent 代码评审与分级 QA 闭环** — 构建多 Agent 交叉代码评审、调用图影响面校验（`code-impact`）、冒烟 → 集成 → 沙箱 QA（`agent-scratch`）与 LLM-as-a-Judge 回归评测。
+- **代码安全检查与泄漏门禁** — 在提交与打包前以 Fail-Closed 门禁拦截密钥、隐私与本地路径泄漏（`gitleaks`），并配套加密密钥保险库与最小权限隔离。
+- **议题验证治理与可观测性** — 在自建 Git（`GitLab`/`Gitea`）中绑定议题、提交与验证证据，并结合统一 LLM 网关路由及会话/工具调用级审计日志（`agent-console`）。
+- **物理隔离模型服务与供应链安全** — 运维本地开源权重模型服务（`vLLM`、`SGLang`、`KServe`、GPU Operator）、镜像漏洞修复及 `SBOM`/`AI-BOM`（CycloneDX）追踪。
 
 ---
 

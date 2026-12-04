@@ -7,7 +7,7 @@
 
 # Yurim Oh (`@wooring12`)
 
-**AI Platform & LLM DevOps Engineer** — *Designing operable on-premise LLM infrastructure and end-to-end Agentic SDLC tooling across CI/CD, security, review, QA, and issue governance.*
+**AI Platform & LLM DevOps Engineer** — *Designing operable on-premise LLM infrastructure and building DevOps around codebase verification pipelines so AI agents can modify and verify software reliably.*
 
 [Blog](https://wooring12.github.io) · [LinkedIn](https://www.linkedin.com/in/yurim-oh-225001285/)
 
@@ -21,22 +21,22 @@
 
 I started from data analysis, machine learning, neural networks, and autoregressive/generative image models (GAN, VAE, DDPM), then moved through NLP and Transformers into graduate research on lightweight vision models and knowledge-augmented LLMs. Today, I build **on-premise AI infrastructure and enterprise AX agents**, while strengthening traditional IT fundamentals—OS, networking, databases, security, and CI/CD—to run those systems in production.
 
-My primary focus is **LLM DevOps and Agentic SDLC**: connecting open-weight model serving with AI-assisted CI/CD, automated code security gates, multi-agent code review, QA verification loops, and issue-driven engineering governance.
+My primary focus is **LLM DevOps and AI SDLC**: rather than simply adopting Git or CI/CD tools, I **build DevOps around codebase verification pipelines** so coding agents can navigate repositories, make safe changes, and prove every edit through automated security gates, code review, QA loops, and issue-backed evidence.
 
 ### How I Think About Engineering
 
 - **Architecture and problem framing over raw code generation.** When anyone can vibe-code a backend, frontend, database, or gateway with AI, generating code fast is no longer a differentiator. Defining system boundaries, failure modes, and data flows is what makes software hold up.
-- **Control agents with tooling, not hope.** Managing coding agents well means engineering the guardrails around them—shared harnesses, secret isolation, call-graph impact checks, cross-agent code review, and sandboxed QA—so changes are verified before merge.
-- **Close the loop across CI/CD, security, and issue tracking.** AI-written code only scales when paired with automated secret/leak scanning, SBOM & vulnerability patching, evidence-backed QA, and issue trackers where no ticket closes without reproducible verification.
+- **Design DevOps around codebase verification for agents.** In an AI SDLC, DevOps is not just a checklist of tools—it is the verification pipeline that lets agents touch a real codebase safely. Every change flows through call-graph impact checks, leak/security gates, staged sandbox QA, and reproducible GitOps delivery.
+- **Control agents with tooling, not hope.** Managing coding agents well means engineering the guardrails around them—shared harnesses, secret isolation, cross-agent code review, and issue tracking where no ticket closes without reproducible verification evidence.
 - **Operable platforms over demos.** In regulated, air-gapped environments, every model weight, container image, and pipeline must stay auditable, observable, and reproducible by a small team.
 
-### LLM DevOps & Agentic SDLC Focus
+### LLM DevOps & AI SDLC Focus
 
-- **Model Serving & Supply Chain** — Air-gapped open-weight model intake (`vLLM`, `SGLang`, `KServe`), container vulnerability patching, `SBOM` / `AI-BOM` (CycloneDX), and GPU Operator ops.
-- **AI CI/CD & GitOps** — `Jenkins (JCasC)`, `Argo CD`, `GitLab`, `Harbor`, and service-request/issue-driven automated coding-to-deployment workflows.
-- **Code Security & Leak Gates** — Automated pre-commit & CI secret/PII/path leak scanning (`gitleaks`, fail-closed bundle checks), encrypted secret vaults, and least-privilege access control.
-- **Agent Code Review & QA Automation** — Cross-agent code review, call-graph blast-radius checks (`code-impact`), staged smoke → integration → sandbox QA, and LLM-as-a-Judge evaluation harnesses.
-- **Issue Governance & Observability** — Issue-linked commits and verification evidence tracking on self-hosted Git (`GitLab`/`Gitea`), paired with LLM gateway routing and session/tool-call audit logs (`agent-console`).
+- **Verification-First AI CI/CD** — Building CI/CD and GitOps pipelines anchored on codebase verification so agent-authored changes pass impact analysis, security checks, and automated tests before deployment (`Jenkins JCasC`, `Argo CD`, `Harbor`).
+- **Agent Code Review & Staged QA** — Structuring multi-agent cross-review, call-graph blast-radius checks (`code-impact`), smoke → integration → sandboxed QA (`agent-scratch`), and LLM-as-a-Judge regression harnesses.
+- **Code Security & Leak Gates** — Enforcing fail-closed pre-commit and CI gates against secrets, PII, and internal path leaks (`gitleaks`), backed by encrypted secret vaults and least-privilege isolation.
+- **Issue-Driven Verification & Observability** — Linking issues, commits, and reproducible verification evidence across self-hosted Git (`GitLab`/`Gitea`), paired with unified LLM gateway routing and session/tool-call audit logs (`agent-console`).
+- **Air-Gapped Serving & Supply Chain** — Operating on-premise open-weight serving (`vLLM`, `SGLang`, `KServe`, GPU Operator) with CVE-patched containers and `SBOM` / `AI-BOM` (CycloneDX) tracking.
 
 ---
 
