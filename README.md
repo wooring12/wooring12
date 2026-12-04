@@ -40,14 +40,6 @@ My primary focus is **LLM DevOps and Agentic SDLC**: connecting open-weight mode
 
 ---
 
-## Architecture Map
-
-<p align="center">
-  <img src="docs/architecture.svg" alt="LLM DevOps and Agentic SDLC Architecture Map" width="100%" />
-</p>
-
----
-
 ## Experience & Education
 
 - **AI Platform Engineer · Financial Sector** *(2026 – Present)* — Planning and building an air-gapped enterprise LLM environment end to end: open-weight serving, GraphRAG knowledge pipelines, LLM gateway, GitOps/AI CI·CD, code security gates, automated review/QA workflows, and SR-to-deployment coding agents.

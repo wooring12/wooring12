@@ -40,14 +40,6 @@
 
 ---
 
-## 아키텍처 맵
-
-<p align="center">
-  <img src="docs/architecture.svg" alt="LLM DevOps 및 Agentic SDLC 아키텍처 맵" width="100%" />
-</p>
-
----
-
 ## 이력
 
 - **AI Platform Engineer · 금융권** *(2026 – 현재)* — AX 프로그램에서 폐쇄망 오픈웨이트 LLM 서빙, GraphRAG 지식 파이프라인, LLM 게이트웨이, GitOps/AI CI·CD, 코드 보안 게이트, 자동 코드 리뷰·QA·이슈 연계 및 SR 자동 개발 에이전트 인프라를 기획·구축.

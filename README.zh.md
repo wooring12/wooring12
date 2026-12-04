@@ -40,14 +40,6 @@
 
 ---
 
-## 架构总览
-
-<p align="center">
-  <img src="docs/architecture.svg" alt="LLM DevOps 与 Agentic SDLC 架构图" width="100%" />
-</p>
-
----
-
 ## 经历与教育
 
 - **AI 平台工程师 · 金融行业** *(2026 – 至今)* — 在企业 AX 项目中端到端规划并构建封闭网络 LLM 推理服务、GraphRAG 知识管道、LLM 网关、GitOps/AI CI·CD、代码安全门禁、自动评审/QA 流程与 SR 自动研发 Agent 基础设施。
