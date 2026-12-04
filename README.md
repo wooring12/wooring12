@@ -2,546 +2,86 @@
   <a href="README.md"><img src="https://img.shields.io/badge/English-selected-1f5fa8?style=flat-square" alt="English"></a>
   <a href="README.ko.md"><img src="https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-view-555?style=flat-square" alt="한국어"></a>
   <a href="README.zh.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-view-555?style=flat-square" alt="简体中文"></a>
+  <img src="https://komarev.com/ghpvc/?username=wooring12&style=flat-square" alt="Profile Views" />
 </p>
 
-### Yurim Oh [@wooring12]
+# Yurim Oh (`@wooring12`)
 
-<p align="left">
-  <img src="https://komarev.com/ghpvc/?username=wooring12" alt="wooring12" />
-</p>
+**AI Platform & LLM DevOps Engineer** — *Designing operable on-premise LLM infrastructure and the tooling that keeps coding agents reliable.*
 
----
-
-## 🏗️ AI Platform Engineer
-
-I build the **platform layer that lets an organization actually use LLMs**: knowledge pipelines, closed-network model serving, deployment infrastructure, and agent tooling.
-
-Since early 2026 I have been working on an **AI Transformation (AX) program at a financial institution**, involved from planning through environment build-out. Most of that work happens in an **air-gapped, security-regulated environment**, which shapes how I design systems:
-
-- every model, image, and dependency has to be brought in, scanned, and patched deliberately
-- serving has to be reproducible and operable by a small team
-- knowledge and agents have to stay grounded in internal data, with auditable behavior
-
-What I care about:
-
-- **Grounded knowledge** — turning internal documents and regulations into graphs and retrieval systems an LLM can reason over
-- **Operable model serving** — open-weight models running reliably on in-house GPUs
-- **Platform, not demos** — CI/CD, registries, gateways, observability, and access control around the models
-- **Agentic engineering** — coding agents and agent CLIs used as real development tools, with shared rules, skills, and a common model gateway
+[Blog](https://wooring12.github.io) · [LinkedIn](https://www.linkedin.com/in/yurim-oh-225001285/)
 
 ---
 
-## 🔭 Experience
+## Summary
 
-**AI Platform Engineer · Financial sector** — 2026 – Present
-AX program: planning and building the in-house LLM environment end to end (knowledge, serving, platform, agents).
+I started from data analysis, machine learning, neural networks, and autoregressive/generative image models (GAN, VAE, DDPM), then followed the path through NLP and Transformers into graduate research on lightweight vision models and knowledge-augmented LLMs. Today, I work on **on-premise AI infrastructure and enterprise AX agents**, studying traditional IT foundations—OS, networking, databases, security, and CI/CD—alongside modern LLM systems.
 
-**Research Intern · Dareesoft** — WEMEET program
-**Research Intern · Rural Development Administration** — WEMEET program
-**Certificate program · University of Toronto C-MORE Lab**
+My primary focus is **LLM DevOps**: turning open-weight models and agents from one-off demos into reproducible, auditable, air-gapped production platforms.
 
----
+### How I Think About Engineering
 
-## 🧭 What I Have Built (2026)
-
-The year followed one direction: from *making internal knowledge usable by LLMs*, to *running models in a closed network*, to *building the platform and agent tooling on top*.
-
-### 1. Knowledge Infrastructure for LLMs
-
-- Built a **GraphRAG pipeline over legal and regulatory documents** using Neo4j's LLM graph builder
-- Iterated the **graph schema** through several versions (flat → typed schema → hierarchy-aware) and multi-source document ingestion
-- Set up **graph quality evaluation** with LLM-based judges and pre-release smoke tests
-- Built **RAG operations for financial documents** (ingestion, retrieval, evaluation loop)
-- Studied **ontology modeling** and **code call-graph analysis** as knowledge sources for agents
-
-```text
-Internal Documents / Regulations
-    ↓
-Parsing · Chunking · Entity/Relation Extraction
-    ↓
-Knowledge Graph (Neo4j) + Vector Index
-    ↓
-Graph + Vector Hybrid Retrieval
-    ↓
-LLM Answering · Evaluation · Feedback
-```
-
-### 2. Closed-Network LLM Serving
-
-- **Scouted open-weight models** and ran the **air-gapped import** process (weights, tokenizers, serving images)
-- Built and **patched serving-engine container images** for vulnerabilities before import
-- Generated **SBOM / AI-BOM** inventories for imported software and models
-- Served models with **vLLM and SGLang**, including long-context configuration and quantized variants
-- Prepared **offline GPU Operator** installs on enterprise Linux for Kubernetes GPU nodes
-
-```text
-Model / Image Selection
-    ↓
-Offline Packaging · SBOM · Vulnerability Patch
-    ↓
-Air-gapped Transfer · Internal Registry
-    ↓
-Serving Engine (vLLM / SGLang) on GPU nodes
-    ↓
-OpenAI-compatible Endpoint
-```
-
-### 3. Platform & Delivery
-
-- **Kubernetes**-based exploration of model serving and agent platforms
-- **CI/CD for model and app delivery** (Jenkins Configuration-as-Code, Argo CD readiness)
-- Self-hosted **Git and container registry** (GitLab, Harbor) for closed-network development
-- Shared **PostgreSQL / Redis** services and a **GPU server operations portal** (usage, monitoring, docs)
-- **Speech-to-knowledge pipeline**: speech recognition and speaker diarization feeding a knowledge base
-
-### 4. Agent Platform & Agentic Engineering
-
-- Evaluated **agent platforms** and the LLM capabilities they depend on (tool calling, long context, structured output)
-- Adopted **agent CLIs** (Claude Code, Codex CLI, Antigravity CLI, OpenCode) as daily development tools, with a **shared harness**: common rules, reusable skills, session hand-off, and cross-agent memory
-- Built **MCP servers** (e.g. vector database access) and agent skill libraries
-- Built an **LLM Gateway**: one endpoint and per-user keys for every agent CLI, routing across cloud APIs and in-house GPU models, tiered model access, complexity-based auto routing, fallback, and usage logging in a database
-- Developing (in progress) an **SR-to-deployment coding agent** on Codex CLI: it takes service requests (SRs) for a banking app, implements the code changes automatically, and carries them through CI/CD
-
-```text
-Claude Code · Codex CLI · OpenCode · Antigravity CLI
-    ↓  (one endpoint, per-user virtual keys)
-LLM Gateway  —  auth · tiers · auto-routing · fallback · usage logs
-    ↓
-Cloud APIs  +  In-house GPU models (SGLang / vLLM)
-```
+- **Architecture and problem framing over raw code generation.** In an era where anyone can vibe-code a backend, frontend, database, or gateway with AI, producing code quickly is no longer a differentiator. Defining the right boundaries, failure modes, and data flows is what makes a system hold up.
+- **Control agents with tooling, not hope.** Being effective with coding agents means building the scaffolding around them—shared harnesses, secret isolation, sandboxed execution, call-graph impact checks, and session-level observability—so their output is verifiable.
+- **Operable systems over demos.** In regulated, air-gapped environments, every model weight, container image, and dependency has to be scanned, patched, tracked (SBOM), and deployed reproducibly by a small team.
 
 ---
 
-## 🔬 Research (M.S. & Independent)
+## Experience & Education
 
-Before and alongside platform work, my graduate and independent research focused on knowledge-augmented LLMs, efficient models, and post-training.
-
-
-### 1. Graph-based AI & Knowledge-Integrated LLMs
-
-I am especially interested in connecting **structured knowledge** with language models.
-
-Main topics:
-
-- Knowledge Graph Embedding: `TransE`, `RotatE`, `DistMult`, `ComplEx`
-- Graph Neural Networks and Graph Transformers
-- GraphRAG and graph-based retrieval
-- Multi-hop reasoning over structured knowledge
-- Legal knowledge graph construction and legal QA
-- KG-to-LLM representation injection
-
-Current direction:
-
-> Instead of only retrieving graph fragments as text, I explore how **KG embeddings can be projected into the LLM embedding space** and used as additional graph tokens for reasoning.
-
-Example architecture:
-
-```text
-Knowledge Graph
-    ↓
-KGE Model: TransE / RotatE / DistMult
-    ↓
-Graph Vector s
-    ↓
-Projection Layer: g = W s + b
-    ↓
-[Graph Tokens] + [Question Tokens]
-    ↓
-Frozen LLM / LoRA-adapted LLM
-    ↓
-Answer Generation
-```
-
-Research questions:
-
-- Can KG embeddings preserve global graph structure better than retrieval-only GraphRAG?
-- How many graph tokens are useful for LLM reasoning?
-- Should graph tokens represent global triples, head-relation views, or relation-tail views?
-- Can frozen LLMs use projected graph representations without full fine-tuning?
-- How should KG-LLM systems be evaluated on multi-hop QA?
+- **AI Platform Engineer · Financial Sector** *(2026 – Present)* — Planning and building an air-gapped enterprise LLM environment end to end: open-weight serving, GraphRAG knowledge pipelines, GitOps/CI·CD, LLM gateway, and internal workflow agents.
+- **Research Intern · Dareesoft** *(WEMEET Program)* · **Research Intern · Rural Development Administration** *(WEMEET Program)*
+- **Certificate Program** · University of Toronto C-MORE Lab
+- **M.S. in Agro AI**, Jeonju University *(Expected Feb 2027)* · **B.S. in Artificial Intelligence**, Jeonju University *(2025)*
 
 ---
 
-### 2. GraphRAG, Legal QA, and Multi-Hop Evaluation
+## Projects
 
-I have worked on building graph-based retrieval systems using legal documents and structured triples.
+### LLM Serving & GitOps
 
-Main interests:
+| Repository | Stack | Problem & Architecture |
+| :--- | :--- | :--- |
+| [**llmservingops**](https://github.com/wooring12/llmservingops) | Python · KServe · vLLM · LiteLLM · Argo CD | Air-gapped LLM inference serving, vulnerability patching/SBOM verification, and GitOps deployment pipeline configurations. |
 
-- Legal document parsing
-- Entity and relation extraction
-- SPO triple construction
-- Neo4j-based graph storage
-- OpenSearch-based vector retrieval
-- Graph + vector hybrid retrieval
-- Multi-hop QA dataset construction
-- Retrieval result evaluation
+### Agent Harness, Orchestration & Verification
 
-System direction:
+Tools built to solve concrete reliability, security, and observability gaps when running coding agents at scale:
 
-```text
-Legal Documents
-    ↓
-Chunking / Parsing
-    ↓
-Entity-Relation Extraction
-    ↓
-Knowledge Graph Construction
-    ↓
-Neo4j + OpenSearch
-    ↓
-Graph Retrieval + Vector Retrieval
-    ↓
-LLM-based Legal QA
-```
+| Repository | Stack | Problem & Architecture |
+| :--- | :--- | :--- |
+| [**harnesser**](https://github.com/wooring12/harnesser) | Go | Single-binary CLI for portable multi-agent harnesses, stealth repo attachment, Argon2id+AES-256-GCM secret vault, and scrubbed session history. |
+| [**agent-console**](https://github.com/wooring12/agent-console) | Go · PostgreSQL | Observability portal that indexes LiteLLM request logs by agent session and tool call, with virtual key management. |
+| [**code-impact**](https://github.com/wooring12/code-impact) | Go · OpenSearch · SQLite | Containerized agent verification tool combining hybrid search and call-graph analysis to measure blast radius before/after code edits. |
+| [**agent-scratch**](https://github.com/wooring12/agent-scratch) | Rust · Axum · React · pgvector | Integrated execution environment combining document ingestion, hybrid search, agent loop, sandboxed runtime, and control UI. |
+| [**dok3orchestrator**](https://github.com/wooring12/dok3orchestrator) | Go · MCP · A2A · ACP | Zero-dependency orchestrator bridging multi-agent CLIs (Claude Code, Codex, Antigravity, Hermes) over standard agent protocols *(fork)*. |
 
-I focus on questions that require crossing document boundaries, such as:
+### Knowledge Pipelines & Dev Environment
 
-- 0-hop: direct factual lookup
-- 1-hop: entity-to-law or entity-to-case relation
-- 2-hop: case → issue → law / precedent → legal concept
+| Repository | Stack | Problem & Architecture |
+| :--- | :--- | :--- |
+| [**rag-pipe**](https://github.com/wooring12/rag-pipe) | Go · PostgreSQL · pgvector | Lightweight RAG pipeline providing document parsing, chunking, embedding, ingestion, and vector search via CLI and HTTP API. |
+| [**auto-ontology-local**](https://github.com/wooring12/auto-ontology-local) | Python · Docker | Patches and Compose overrides to run NVIDIA `auto-ontology` against local SGLang/vLLM endpoints and PostgreSQL. |
+| [**ubuntudevsetting**](https://github.com/wooring12/ubuntudevsetting) | Bash · Zsh · Python | Modular reproducible Ubuntu workstation setup (GNOME, Zsh, top-bar system monitor, macOS key-mapping, document viewer). |
+| [**wooring12.github.io**](https://wooring12.github.io) | Jekyll · Markdown | Technical notes on deep learning, LLM/RAG, computer vision, medical AI, reinforcement learning, and core ML. |
+
+### Selected Research Background
+
+- **LAG-UNet** — Adaptive-gating lightweight U-Net for brain tumor MRI segmentation under resource-constrained clinical environments.
+- **KG-LLM Token Injection** — Projecting knowledge graph embeddings (`TransE`, `RotatE`, `DistMult`) into LLM token space for structured multi-hop reasoning.
+- **Legal GraphRAG & Multi-Hop QA** — Statutory/precedent SPO triple extraction, Neo4j + OpenSearch hybrid retrieval, and multi-hop evaluation harness.
+- **GRPO Post-Training** — Reasoning post-training experiments with adaptive thresholds and group-composition weighting over vanilla GRPO.
 
 ---
 
-### 3. Small Language Model Optimization
+## Tech Stack
 
-I am interested in making LLM-based systems practical under limited resources.
-
-Main topics:
-
-- Small Language Models
-- Parameter-Efficient Fine-Tuning
-- LoRA / PEFT
-- Memory-efficient inference
-- Quantization-aware deployment
-- vLLM-based serving
-- RAG optimization for compact models
-- Lightweight agentic workflows
-
-Key motivation:
-
-> In many enterprise and closed-network environments, cost, latency, deployment constraints, and maintainability are often more important than simply using the largest model.
+- **LLM Serving & Gateway:** `vLLM` · `SGLang` · `LiteLLM` · `KServe` · Quantization · OpenAI-compatible APIs
+- **Agentic Engineering:** `MCP` · `A2A` · `ACP` · `LangGraph` · Claude Code · Codex CLI · Antigravity CLI · Tool Calling / Structured Output
+- **DevOps & Infrastructure:** `Kubernetes` · `GPU Operator` · `Docker` · `Argo CD` · `Jenkins` · `GitLab` · `Harbor` · `Nginx` · `Linux` · `SBOM (CycloneDX)` · Air-gapped Ops
+- **Knowledge & Data:** `PostgreSQL` · `pgvector` · `Neo4j` · `OpenSearch` · `Redis` · `SQLite` · Hybrid Retrieval · GraphRAG
+- **Languages & ML Core:** `Go` · `Python` · `Rust` · `TypeScript` · `Bash` · `SQL` · `PyTorch` · `Transformers` · `PEFT/LoRA` · `U-Net` · Generative Models (GAN/VAE/DDPM)
 
 ---
 
-### 4. LLM Agents and Agentic Workflow Systems
-
-I explore LLM agents as **stateful, tool-using, workflow-controlled systems**, not just prompt chains.
-
-Main topics:
-
-- LangGraph-based agent orchestration
-- Agent-to-Agent workflow design
-- MCP-style tool integration
-- A2A-style agent interoperability
-- Human-in-the-loop control
-- Agent memory and state management
-- Tool calling and structured output
-- Enterprise workflow automation
-
-Example system pattern:
-
-```text
-User Request
-    ↓
-Planner Agent
-    ↓
-Task-Specific Agents
-    ├── Search Agent
-    ├── DB Agent
-    ├── Report Agent
-    ├── Evaluation Agent
-    └── Deployment Agent
-    ↓
-State Store / Version DB
-    ↓
-Final Output + Logs + Feedback Loop
-```
-
-I am especially interested in building agent systems that can operate in enterprise environments:
-
-- internal document search
-- graph/database querying
-- report generation
-- monitoring and notification
-- experiment automation
-- reproducible AI pipelines
-
----
-
-### 5. Reinforcement Learning for LLM Post-Training
-
-I have explored GRPO-style post-training experiments for mathematical reasoning tasks.
-
-Main topics:
-
-- GRPO
-- reward design
-- group-level optimization
-- adaptive thresholding
-- group composition-aware learning
-- evaluation harness construction
-- reward / loss / generation logging
-
-Current research idea:
-
-> Groups with mixed correct and incorrect samples may contain more useful learning signal than groups where all samples are correct or all samples are wrong.
-
-Example direction:
-
-```text
-Prompt
-    ↓
-Generate Group of Responses
-    ↓
-Reward Evaluation
-    ↓
-Analyze Group Composition
-    ↓
-Adjust Update Strength
-    ↓
-Policy Optimization
-```
-
-Evaluation interests:
-
-- accuracy
-- sample usage
-- reward distribution
-- group correctness ratio
-- token efficiency
-- learning stability
-- comparison with vanilla GRPO
-
----
-
-### 6. Computer Vision & Medical AI
-
-I have worked on lightweight medical image segmentation, especially brain tumor segmentation.
-
-Main topics:
-
-- U-Net variants
-- Depthwise convolution
-- Lightweight segmentation
-- Medical image analysis
-- MRI brain tumor segmentation
-- Resource-constrained clinical AI
-
-Representative work:
-
-- **LAG-UNet: Optimized Brain Tumor Segmentation for Resource-Constrained Clinical Environments via Adaptive Gating**
-
-Key idea:
-
-> Reduce model size and memory usage while preserving or improving segmentation quality for clinical environments with limited computational resources.
-
----
-
-### 7. Generative AI and Content Automation
-
-I am also interested in automated content generation pipelines using AI agents.
-
-Main topics:
-
-- scenario generation
-- character database
-- storyboard generation
-- text-to-image prompting
-- text-to-video prompting
-- voice generation
-- post-processing
-- publishing automation
-- content monitoring
-
-Example architecture:
-
-```text
-Trend Collector
-    ↓
-Scenario Agent
-    ↓
-Character / Relationship DB
-    ↓
-Storyboard Agent
-    ↓
-Image / Video / Voice Generation
-    ↓
-Post-processing Agent
-    ↓
-Publishing Agent
-    ↓
-Analytics Feedback
-```
-
-This direction connects generative AI with agentic automation and production pipelines.
-
----
-
----
-
-### Research Projects
-
-#### KG-LLM Token Injection
-
-A research direction for injecting knowledge graph representations into LLMs.
-
-Core idea:
-
-- Train or load KG embeddings
-- Project graph vectors into LLM embedding space
-- Concatenate graph tokens with question tokens
-- Keep the LLM frozen or LoRA-adapted
-- Compare against GraphRAG and prompt-only baselines
-
----
-
-#### Legal GraphRAG System
-
-A graph-based legal QA system using structured legal data.
-
-Components:
-
-- legal document parser
-- SPO triple extraction
-- Neo4j graph database
-- OpenSearch vector index
-- hybrid graph/vector retriever
-- multi-hop legal QA benchmark
-- evaluation harness
-
----
-
-#### GRPO Improvement Experiments
-
-A post-training experiment pipeline for LLM reasoning.
-
-Focus:
-
-- vanilla GRPO baseline
-- adaptive threshold GRPO
-- group composition-aware update weighting
-- detailed logging of rewards, losses, generations, and correctness
-- reproducible experiment reports and tables
-
----
-
-#### Enterprise AI Agent MVP
-
-A LangGraph-based AI agent system for public information search and institutional guidance.
-
-Features:
-
-- notice search
-- academic schedule guidance
-- public service information
-- department/contact routing
-- React-style UI
-- OpenWebUI-like interaction design
-- role-based mock login
-- LangGraph workflow backend
-
----
-
-#### LAG-UNet Brain Tumor Segmentation
-
-A lightweight segmentation model for brain tumor MRI analysis.
-
-Focus:
-
-- parameter reduction
-- memory efficiency
-- adaptive gating
-- comparison with vanilla U-Net
-- clinical resource-constrained deployment
-
----
-
----
-
-## 🎓 Education
-
-- M.S. in Agro AI, Jeonju University, Korea — expected Feb 2027
-- B.S. in Artificial Intelligence, Jeonju University, Korea, 2025
-
----
-
-## 📜 Qualifications
-
-- NVIDIA — Fundamentals of Deep Learning
-- NVIDIA — Transformer Based Natural Language Processing Models
-- Microsoft Certified — Azure AI Fundamentals
-- Microsoft Certified — Azure Data Fundamentals
-
----
-
-## 🧰 Languages and Tools
-
-### Programming
-
-- Python
-- Bash
-- SQL
-- TypeScript
-
-### LLM Serving & Gateway
-
-- vLLM
-- SGLang
-- LiteLLM
-- OpenAI-compatible APIs
-- Quantized model deployment
-
-### Agents
-
-- Claude Code / Codex CLI / Antigravity CLI / OpenCode
-- Model Context Protocol (MCP)
-- LangGraph
-- LangChain
-- Tool Calling / Structured Output
-
-### Knowledge & Retrieval
-
-- Neo4j / LLM Graph Builder
-- GraphRAG
-- OpenSearch
-- Milvus
-- Vector Search / Hybrid Retrieval
-- Knowledge Graph Embedding
-
-### Platform / DevOps
-
-- Docker / Docker Compose
-- Kubernetes / GPU Operator
-- Jenkins / Argo CD
-- GitLab / Harbor
-- Nginx
-- PostgreSQL / Redis
-- SBOM (CycloneDX)
-- Air-gapped deployment
-
-### Deep Learning
-
-- PyTorch
-- Hugging Face Transformers
-- PEFT / LoRA
-- TensorFlow / Keras
-
-### Computer Vision
-
-- OpenCV
-- Ultralytics
-- U-Net
-- Medical Image Segmentation
-
----
-
-## 📫 Contact
-
-- LinkedIn: [Yurim Oh](https://www.linkedin.com/in/yurim-oh-225001285/)
-
----
-
-<p>
-  <img align="center" src="https://github-readme-stats.vercel.app/api?username=wooring12&show_icons=true" alt="wooring12" />
-</p>
+**Certifications:** NVIDIA Fundamentals of Deep Learning · NVIDIA Transformer-Based NLP · Microsoft Certified: Azure AI Fundamentals · Azure Data Fundamentals
