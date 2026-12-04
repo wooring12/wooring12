@@ -11,6 +11,10 @@
 
 [Blog](https://wooring12.github.io) · [LinkedIn](https://www.linkedin.com/in/yurim-oh-225001285/)
 
+<p align="center">
+  <img src="docs/history-terminal.gif" alt="Engineering Journey Terminal — From ML Foundations to LLM DevOps" width="100%" />
+</p>
+
 ---
 
 ## Summary
@@ -33,6 +37,14 @@ My primary focus is **LLM DevOps and Agentic SDLC**: connecting open-weight mode
 - **Code Security & Leak Gates** — Automated pre-commit & CI secret/PII/path leak scanning (`gitleaks`, fail-closed bundle checks), encrypted secret vaults, and least-privilege access control.
 - **Agent Code Review & QA Automation** — Cross-agent code review, call-graph blast-radius checks (`code-impact`), staged smoke → integration → sandbox QA, and LLM-as-a-Judge evaluation harnesses.
 - **Issue Governance & Observability** — Issue-linked commits and verification evidence tracking on self-hosted Git (`GitLab`/`Gitea`), paired with LLM gateway routing and session/tool-call audit logs (`agent-console`).
+
+---
+
+## Architecture Map
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="LLM DevOps and Agentic SDLC Architecture Map" width="100%" />
+</p>
 
 ---
 
@@ -85,11 +97,59 @@ Tools built to solve reliability, security, verification, and governance gaps wh
 
 ## Tech Stack
 
-- **LLM Serving & Gateway:** `vLLM` · `SGLang` · `LiteLLM` · `KServe` · Quantization · OpenAI-compatible APIs
-- **Agentic Engineering:** `MCP` · `A2A` · `ACP` · `LangGraph` · Claude Code · Codex CLI · Antigravity CLI · Tool Calling / Structured Output
-- **AI CI/CD, Security & QA:** `Kubernetes` · `GPU Operator` · `Docker` · `Argo CD` · `Jenkins (JCasC)` · `GitLab` · `Gitea` · `Harbor` · `gitleaks` · `SBOM (CycloneDX)` · Sandboxed QA · LLM-as-a-Judge · Air-gapped Ops
-- **Knowledge & Data:** `PostgreSQL` · `pgvector` · `Neo4j` · `OpenSearch` · `Redis` · `SQLite` · Hybrid Retrieval · GraphRAG
-- **Languages & ML Core:** `Go` · `Python` · `Rust` · `TypeScript` · `Bash` · `SQL` · `PyTorch` · `Transformers` · `PEFT/LoRA` · `U-Net` · Generative Models (GAN/VAE/DDPM)
+**LLM Serving & Gateway**
+<p>
+  <img src="https://img.shields.io/badge/vLLM-161b22?style=flat-square&logo=nvidia&logoColor=76B900" alt="vLLM" />
+  <img src="https://img.shields.io/badge/SGLang-161b22?style=flat-square&logo=nvidia&logoColor=76B900" alt="SGLang" />
+  <img src="https://img.shields.io/badge/KServe-161b22?style=flat-square&logo=kubernetes&logoColor=326CE5" alt="KServe" />
+  <img src="https://img.shields.io/badge/LiteLLM%20Gateway-161b22?style=flat-square&logo=huggingface&logoColor=FFD21E" alt="LiteLLM Gateway" />
+  <img src="https://img.shields.io/badge/GPU%20Operator-161b22?style=flat-square&logo=nvidia&logoColor=76B900" alt="GPU Operator" />
+</p>
+
+**Agentic Engineering & Orchestration**
+<p>
+  <img src="https://img.shields.io/badge/MCP-161b22?style=flat-square&logo=modelcontextprotocol&logoColor=58A6FF" alt="MCP" />
+  <img src="https://img.shields.io/badge/LangGraph-161b22?style=flat-square&logo=langgraph&logoColor=3FB950" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/LangChain-161b22?style=flat-square&logo=langchain&logoColor=3FB950" alt="LangChain" />
+  <img src="https://img.shields.io/badge/Claude%20Code-161b22?style=flat-square&logo=anthropic&logoColor=D97757" alt="Claude Code" />
+  <img src="https://img.shields.io/badge/A2A%20%2F%20ACP-161b22?style=flat-square&logo=modelcontextprotocol&logoColor=A78BFA" alt="A2A / ACP" />
+  <img src="https://img.shields.io/badge/Codex%20%2F%20Antigravity%20CLI-161b22?style=flat-square&logo=gnubash&logoColor=4EAA25" alt="Codex / Antigravity CLI" />
+</p>
+
+**AI CI/CD, Security & Infrastructure**
+<p>
+  <img src="https://img.shields.io/badge/Kubernetes-161b22?style=flat-square&logo=kubernetes&logoColor=326CE5" alt="Kubernetes" />
+  <img src="https://img.shields.io/badge/Docker-161b22?style=flat-square&logo=docker&logoColor=2496ED" alt="Docker" />
+  <img src="https://img.shields.io/badge/Argo%20CD-161b22?style=flat-square&logo=argo&logoColor=EF7B4D" alt="Argo CD" />
+  <img src="https://img.shields.io/badge/Jenkins%20JCasC-161b22?style=flat-square&logo=jenkins&logoColor=D24939" alt="Jenkins JCasC" />
+  <img src="https://img.shields.io/badge/GitLab-161b22?style=flat-square&logo=gitlab&logoColor=FC6D26" alt="GitLab" />
+  <img src="https://img.shields.io/badge/Gitea-161b22?style=flat-square&logo=gitea&logoColor=609926" alt="Gitea" />
+  <img src="https://img.shields.io/badge/Harbor-161b22?style=flat-square&logo=harbor&logoColor=60B932" alt="Harbor" />
+  <img src="https://img.shields.io/badge/Nginx-161b22?style=flat-square&logo=nginx&logoColor=009639" alt="Nginx" />
+  <img src="https://img.shields.io/badge/Linux-161b22?style=flat-square&logo=linux&logoColor=FCC624" alt="Linux" />
+  <img src="https://img.shields.io/badge/gitleaks%20%2F%20CycloneDX%20SBOM-161b22?style=flat-square&logo=linux&logoColor=F0B429" alt="gitleaks / CycloneDX SBOM" />
+</p>
+
+**Knowledge, Search & Data**
+<p>
+  <img src="https://img.shields.io/badge/PostgreSQL%20%2B%20pgvector-161b22?style=flat-square&logo=postgresql&logoColor=4169E1" alt="PostgreSQL + pgvector" />
+  <img src="https://img.shields.io/badge/Neo4j%20GraphRAG-161b22?style=flat-square&logo=neo4j&logoColor=4581C3" alt="Neo4j GraphRAG" />
+  <img src="https://img.shields.io/badge/OpenSearch-161b22?style=flat-square&logo=opensearch&logoColor=005EB8" alt="OpenSearch" />
+  <img src="https://img.shields.io/badge/Redis-161b22?style=flat-square&logo=redis&logoColor=DC382D" alt="Redis" />
+  <img src="https://img.shields.io/badge/SQLite-161b22?style=flat-square&logo=sqlite&logoColor=66B2FF" alt="SQLite" />
+</p>
+
+**Languages & ML Foundations**
+<p>
+  <img src="https://img.shields.io/badge/Go-161b22?style=flat-square&logo=go&logoColor=00ADD8" alt="Go" />
+  <img src="https://img.shields.io/badge/Python-161b22?style=flat-square&logo=python&logoColor=3776AB" alt="Python" />
+  <img src="https://img.shields.io/badge/Rust-161b22?style=flat-square&logo=rust&logoColor=DEA584" alt="Rust" />
+  <img src="https://img.shields.io/badge/TypeScript-161b22?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/React-161b22?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Bash-161b22?style=flat-square&logo=gnubash&logoColor=4EAA25" alt="Bash" />
+  <img src="https://img.shields.io/badge/PyTorch-161b22?style=flat-square&logo=pytorch&logoColor=EE4C2C" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/Transformers%20%2F%20PEFT-161b22?style=flat-square&logo=huggingface&logoColor=FFD21E" alt="Transformers / PEFT" />
+</p>
 
 ---
 
