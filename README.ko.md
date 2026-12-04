@@ -7,7 +7,7 @@
 
 # Yurim Oh (`@wooring12`)
 
-**AI Platform & LLM DevOps Engineer** — *운영 가능한 온프레미스 LLM 인프라와, 에이전트가 신뢰할 수 있게 일하는 구조·도구를 설계합니다.*
+**AI Platform & LLM DevOps Engineer** — *운영 가능한 온프레미스 LLM 인프라와, AI CI/CD·보안 검사·코드 리뷰·QA·이슈 관리까지 닫히는 에이전트 개발 구조를 설계합니다.*
 
 [Blog](https://wooring12.github.io) · [LinkedIn](https://www.linkedin.com/in/yurim-oh-225001285/)
 
@@ -17,19 +17,28 @@
 
 데이터 분석, 머신러닝, 신경망과 이미지 재귀·생성 모델(GAN, VAE, DDPM)에서 출발해 자연어처리와 Transformer를 거쳐, 석사 과정에서는 경량 의료영상 분할과 지식 통합 LLM을 연구했습니다. 현재는 IT 현장에서 **온프레미스·폐쇄망 AI 인프라와 AX용 에이전트**를 구축하면서, 운영체제·네트워크·데이터베이스·보안·CI/CD 같은 전통 IT의 기반을 함께 다지고 있습니다.
 
-가장 깊이 파고드는 영역은 **LLM DevOps**입니다. 오픈웨이트 모델과 에이전트를 일회성 데모에 머물지 않고, 재현·관측·감사가 가능한 실제 운영 플랫폼으로 만드는 데 집중합니다.
+가장 깊이 파고드는 영역은 **LLM DevOps와 Agentic SDLC**입니다. 오픈웨이트 모델 서빙을 넘어 AI CI/CD, 코드 보안 검사, 멀티 에이전트 코드 리뷰, 자동 QA 검증, 이슈 기반 운영 거버넌스까지 하나로 이어지는 개발·운영 체계를 만듭니다.
 
 ### 엔지니어링 관점
 
 - **코드 생성 속도보다 문제 정의와 구조 설계.** 바이브코딩으로 백엔드·프론트엔드·DB·게이트웨이를 빠르게 만들어내는 시대에는 구현량 자체가 변별력이 되지 않습니다. 문제를 정확히 쪼개고 경계·데이터 흐름·실패 지점을 설계하는 역량이 시스템의 품질을 결정합니다.
-- **에이전트를 감이 아니라 도구로 통제.** 에이전트를 잘 다룬다는 것은 프롬프트를 길게 쓰는 일이 아닙니다. 공용 하네스, 시크릿 격리, 샌드박스 실행, 콜그래프 영향도 검증, 세션 단위 관측성처럼 에이전트의 실수를 구조적으로 막아 주는 도구를 직접 만들어 운용합니다.
-- **데모보다 폐쇄망에서도 돌아가는 운영.** 규제와 망분리 환경에서는 모델 가중치, 컨테이너 이미지, 의존성 하나까지 반입·취약점 패치·SBOM 관리·GitOps 배포가 소규모 팀에서도 재현 가능해야 합니다.
+- **에이전트를 감이 아니라 도구로 통제.** 에이전트를 잘 다룬다는 것은 프롬프트를 길게 쓰는 일이 아닙니다. 공용 하네스, 시크릿 격리, 콜그래프 영향도 분석, 에이전트 간 교차 코드 리뷰, 샌드박스 QA처럼 실수를 구조적으로 걸러내는 도구를 직접 만들어 운용합니다.
+- **AI CI/CD·보안·이슈 관리까지 하나의 루프로 닫기.** AI가 만든 코드는 시크릿·유출 차단 게이트, SBOM·취약점 패치, 재현 가능한 QA 검증, 그리고 실제 검증 근거 없이는 닫지 않는 이슈 트래킹과 결합될 때 비로소 현업에서 굴러갑니다.
+- **데모보다 폐쇄망에서도 돌아가는 운영.** 규제와 망분리 환경에서는 모델 가중치, 컨테이너 이미지, 배포 파이프라인 하나까지 소규모 팀이 재현하고 감사할 수 있어야 합니다.
+
+### LLM DevOps & Agentic SDLC 실무 영역
+
+- **모델 서빙 & 공급망 보안** — 폐쇄망 오픈웨이트 모델 반입(`vLLM`, `SGLang`, `KServe`), 서빙 이미지 취약점 패치, `SBOM`/`AI-BOM`(CycloneDX), Kubernetes GPU Operator 운영.
+- **AI CI/CD & GitOps** — `Jenkins(JCasC)`·`Argo CD`·`GitLab`·`Harbor` 기반 배포 자동화, 업무 SR·이슈 접수부터 코드 생성·검증·배포까지 연결하는 에이전트 CI/CD 파이프라인.
+- **코드 보안 검사 & 유출 차단** — pre-commit·CI 단계 시크릿/개인정보/내부 경로 자동 탐지(`gitleaks`, Fail-Closed 산출물 검사), 암호화 시크릿 볼트, 최소 권한 접근 통제.
+- **에이전트 코드 리뷰 & QA 자동화** — 멀티 에이전트 교차 코드 리뷰, 콜그래프 변경 영향도 검증(`code-impact`), 스모크 → 통합 → 샌드박스 단계별 QA 및 LLM Judge 기반 품질 평가.
+- **이슈 관리 & 관측성** — 자체 호스팅 Git(`GitLab`/`Gitea`)에서 이슈·커밋·검증 증거를 연결하는 Issue-Driven 운영, LLM 게이트웨이 라우팅 및 세션·도구 호출 단위 감사 로그(`agent-console`).
 
 ---
 
 ## 이력
 
-- **AI Platform Engineer · 금융권** *(2026 – 현재)* — AX 프로그램에서 폐쇄망 오픈웨이트 LLM 서빙, GraphRAG 지식 파이프라인, GitOps/CI·CD, LLM 게이트웨이 및 업무 자동화 에이전트 인프라를 기획·구축.
+- **AI Platform Engineer · 금융권** *(2026 – 현재)* — AX 프로그램에서 폐쇄망 오픈웨이트 LLM 서빙, GraphRAG 지식 파이프라인, LLM 게이트웨이, GitOps/AI CI·CD, 코드 보안 게이트, 자동 코드 리뷰·QA·이슈 연계 및 SR 자동 개발 에이전트 인프라를 기획·구축.
 - **연구 인턴 · Dareesoft** *(WEMEET 프로그램)* · **연구 인턴 · 농촌진흥청** *(WEMEET 프로그램)*
 - **수료 과정** · University of Toronto C-MORE Lab
 - **전주대학교 Agro AI 석사** *(2027년 2월 졸업 예정)* · **전주대학교 인공지능학 학사** *(2025)*
@@ -42,19 +51,19 @@
 
 | 저장소 | 스택 | 해결한 문제와 구조 |
 | :--- | :--- | :--- |
-| [**llmservingops**](https://github.com/wooring12/llmservingops) | Python · KServe · vLLM · LiteLLM · Argo CD | 폐쇄망 LLM 추론 서빙, 보안 검증(취약점 패치·SBOM) 및 GitOps 배포 파이프라인 운영 구성. |
+| [**llmservingops**](https://github.com/wooring12/llmservingops) | Python · KServe · vLLM · LiteLLM · Argo CD | 폐쇄망 LLM 추론 서빙, 컨테이너 보안 검증(취약점 패치·SBOM) 및 GitOps CI/CD 배포 파이프라인 운영 구성. |
 
-### 에이전트 하네스 · 오케스트레이션 · 검증 도구
+### 에이전트 하네스 · 코드 리뷰 · QA · 관측 도구
 
-에이전트를 실무 개발과 운영에 투입하며 마주친 보안·일관성·검증·관측성 공백을 메우기 위해 직접 만든 도구들입니다.
+에이전트를 실무 개발과 운영에 투입하며 마주친 보안·리뷰·QA·관측성 공백을 메우기 위해 직접 만든 도구들입니다.
 
 | 저장소 | 스택 | 해결한 문제와 구조 |
 | :--- | :--- | :--- |
 | [**harnesser**](https://github.com/wooring12/harnesser) | Go | 멀티 에이전트 공용 하네스, 비침습 저장소 연결, Argon2id+AES-256-GCM 시크릿 볼트, 민감정보 스크러빙 세션 이력을 제공하는 단일 바이너리 CLI. |
-| [**agent-console**](https://github.com/wooring12/agent-console) | Go · PostgreSQL | LiteLLM 요청 로그를 에이전트 세션·도구 호출 단위로 색인·시각화하고 가상 키를 관리하는 LLM 관측 포털. |
-| [**code-impact**](https://github.com/wooring12/code-impact) | Go · OpenSearch · SQLite | 하이브리드 검색과 콜그래프로 코드 변경 영향도를 분석해 에이전트 수정의 안전성을 검증하는 컨테이너 도구. |
-| [**agent-scratch**](https://github.com/wooring12/agent-scratch) | Rust · Axum · React · pgvector | 문서 적재·하이브리드 검색, 에이전트 실행 루프, 샌드박스 런타임과 관제 UI를 통합한 실행 환경. |
-| [**dok3orchestrator**](https://github.com/wooring12/dok3orchestrator) | Go · MCP · A2A · ACP | Claude Code·Codex·Antigravity·Hermes 등 멀티 에이전트 CLI를 표준 프로토콜로 연결하는 오케스트레이터 *(fork)*. |
+| [**code-impact**](https://github.com/wooring12/code-impact) | Go · OpenSearch · SQLite | 하이브리드 검색과 콜그래프로 코드 변경 영향도를 분석해 에이전트 수정 전후의 코드 리뷰·QA 안전성을 검증하는 컨테이너 도구. |
+| [**agent-console**](https://github.com/wooring12/agent-console) | Go · PostgreSQL | LiteLLM 요청 로그를 에이전트 세션·도구 호출 단위로 색인·시각화하고 가상 키·감사 이력을 관리하는 LLM 관측 포털. |
+| [**agent-scratch**](https://github.com/wooring12/agent-scratch) | Rust · Axum · React · pgvector | 문서 적재·하이브리드 검색, 에이전트 실행 루프, 샌드박스 QA 런타임과 관제 UI를 통합한 실행 환경. |
+| [**dok3orchestrator**](https://github.com/wooring12/dok3orchestrator) | Go · MCP · A2A · ACP | Claude Code·Codex·Antigravity·Hermes 등 멀티 에이전트 CLI를 표준 프로토콜로 연결해 협업·교차 리뷰를 지원하는 오케스트레이터 *(fork)*. |
 
 ### 지식 파이프라인 & 개발 환경
 
@@ -78,7 +87,7 @@
 
 - **LLM Serving & Gateway:** `vLLM` · `SGLang` · `LiteLLM` · `KServe` · Quantization · OpenAI-compatible APIs
 - **Agentic Engineering:** `MCP` · `A2A` · `ACP` · `LangGraph` · Claude Code · Codex CLI · Antigravity CLI · Tool Calling / Structured Output
-- **DevOps & Infrastructure:** `Kubernetes` · `GPU Operator` · `Docker` · `Argo CD` · `Jenkins` · `GitLab` · `Harbor` · `Nginx` · `Linux` · `SBOM (CycloneDX)` · 망분리 운영
+- **AI CI/CD, Security & QA:** `Kubernetes` · `GPU Operator` · `Docker` · `Argo CD` · `Jenkins (JCasC)` · `GitLab` · `Gitea` · `Harbor` · `gitleaks` · `SBOM (CycloneDX)` · Sandboxed QA · LLM-as-a-Judge · 망분리 운영
 - **Knowledge & Data:** `PostgreSQL` · `pgvector` · `Neo4j` · `OpenSearch` · `Redis` · `SQLite` · Hybrid Retrieval · GraphRAG
 - **Languages & ML Core:** `Go` · `Python` · `Rust` · `TypeScript` · `Bash` · `SQL` · `PyTorch` · `Transformers` · `PEFT/LoRA` · `U-Net` · 생성 모델 (GAN/VAE/DDPM)
 

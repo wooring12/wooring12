@@ -7,7 +7,7 @@
 
 # Yurim Oh (`@wooring12`)
 
-**AI Platform & LLM DevOps Engineer** — *设计可运维的本地部署 LLM 基础设施，以及让编码 Agent 稳定可控的结构与工具链。*
+**AI Platform & LLM DevOps Engineer** — *设计可运维的本地部署 LLM 基础设施，以及贯通 AI CI/CD、代码安全、自动评审、QA 验证与议题治理的 Agentic SDLC 工具链。*
 
 [Blog](https://wooring12.github.io) · [LinkedIn](https://www.linkedin.com/in/yurim-oh-225001285/)
 
@@ -17,19 +17,28 @@
 
 我从数据分析、机器学习、神经网络与图像自回归/生成模型（GAN、VAE、DDPM）起步，经由自然语言处理与 Transformer 深入研究生阶段的轻量化医学影像分割与知识增强 LLM 研究。目前在企业一线负责**本地/物理隔离 AI 基础设施与 AX Agent 开发**，同时系统夯实操作系统、网络、数据库、安全与 CI/CD 等传统 IT 根基。
 
-当前最核心的方向是 **LLM DevOps**：将开源权重模型与 Agent 从一次性演示推进为可复现、可观测、可审计的生产平台。
+当前最核心的方向是 **LLM DevOps 与 Agentic SDLC**：将开源权重模型服务与 AI CI/CD、自动化代码安全门禁、多 Agent 交叉代码评审、QA 验证闭环以及议题驱动治理贯通为一体。
 
 ### 工程理念
 
 - **架构设计与问题拆解重于代码生成速度。** 在 AI 辅助编程已能快速生成后端、前端、数据库与网关的时代，单纯“写出来”不再构成壁垒；真正决定系统生命力的是问题定义、边界划分与数据流设计。
-- **用工具约束 Agent，而非凭感觉使用。** 驾驭编码 Agent 靠的不是更长的提示词，而是围绕它构建基础设施——统一 Harness、密钥隔离、沙箱执行、调用图影响面分析与会话级可观测性，让每次修改都可验证。
-- **可运维的平台重于演示。** 在受监管的物理隔离环境中，模型权重、容器镜像与依赖都必须支持审慎引入、漏洞修复、SBOM 追踪与小团队可复现的 GitOps 部署。
+- **用工具约束 Agent，而非凭感觉使用。** 驾驭编码 Agent 靠的不是更长的提示词，而是围绕它构建护栏——统一 Harness、密钥隔离、调用图影响面分析、多 Agent 交叉评审与沙箱 QA，确保合并前每次变更均可验证。
+- **把 AI CI/CD、安全检查与议题管理闭环起来。** 只有与密钥/泄漏扫描、SBOM 与漏洞修复、可复现 QA 以及“无验证证据不关闭”的议题追踪结合，AI 产出的代码才能在生产环境中长期演进。
+- **可运维的平台重于演示。** 在受监管的物理隔离环境中，模型权重、容器镜像与部署流水线都必须支持小团队可复现、可观测与可审计的运维。
+
+### LLM DevOps & Agentic SDLC 核心范围
+
+- **模型服务与供应链安全** — 物理隔离开源权重模型引入（`vLLM`、`SGLang`、`KServe`）、容器镜像漏洞修复、`SBOM`/`AI-BOM`（CycloneDX）与 GPU Operator 运维。
+- **AI CI/CD 与 GitOps** — 基于 `Jenkins (JCasC)`、`Argo CD`、`GitLab`、`Harbor` 的自动化发布，以及从业务 SR/议题到编码、校验、部署的 Agent 流水线。
+- **代码安全检查与泄漏门禁** — pre-commit 与 CI 阶段密钥/隐私/本地路径自动检测（`gitleaks`、Fail-Closed 打包校验）、加密密钥保险库与最小权限访问控制。
+- **Agent 代码评审与 QA 自动化** — 多 Agent 交叉代码评审、调用图影响面验证（`code-impact`）、冒烟 → 集成 → 沙箱分级 QA 以及 LLM-as-a-Judge 评测框架。
+- **议题治理与可观测性** — 在自建 Git（`GitLab`/`Gitea`）中将议题、提交与验证证据绑定管理，并配套 LLM 网关路由及会话/工具调用级审计日志（`agent-console`）。
 
 ---
 
 ## 经历与教育
 
-- **AI 平台工程师 · 金融行业** *(2026 – 至今)* — 在企业 AX 项目中端到端规划并构建封闭网络 LLM 推理服务、GraphRAG 知识管道、GitOps/CI·CD、LLM 网关与业务自动化 Agent 基础设施。
+- **AI 平台工程师 · 金融行业** *(2026 – 至今)* — 在企业 AX 项目中端到端规划并构建封闭网络 LLM 推理服务、GraphRAG 知识管道、LLM 网关、GitOps/AI CI·CD、代码安全门禁、自动评审/QA 流程与 SR 自动研发 Agent 基础设施。
 - **研究实习生 · Dareesoft** *(WEMEET 项目)* · **研究实习生 · 韩国农村振兴厅** *(WEMEET 项目)*
 - **证书项目** · University of Toronto C-MORE Lab（多伦多大学 C-MORE 实验室）
 - **农业 AI 硕士**，全州大学 *(预计 2027 年 2 月毕业)* · **人工智能学士**，全州大学 *(2025)*
@@ -42,19 +51,19 @@
 
 | 仓库 | 技术栈 | 解决的问题与架构 |
 | :--- | :--- | :--- |
-| [**llmservingops**](https://github.com/wooring12/llmservingops) | Python · KServe · vLLM · LiteLLM · Argo CD | 物理隔离环境下的 LLM 推理服务、安全校验（漏洞修复/SBOM）与 GitOps 部署流水线配置。 |
+| [**llmservingops**](https://github.com/wooring12/llmservingops) | Python · KServe · vLLM · LiteLLM · Argo CD | 物理隔离环境下的 LLM 推理服务、容器安全校验（漏洞修复/SBOM）与 GitOps CI/CD 部署流水线配置。 |
 
-### Agent Harness · 编排与验证工具
+### Agent Harness · 代码评审 · QA 与观测工具
 
-为解决 Agent 投入真实研发运维后的安全、一致性、影响验证与可观测性缺口而构建的工具集：
+为解决 Agent 投入真实研发运维后的安全、评审、QA 与可观测性缺口而构建的工具集：
 
 | 仓库 | 技术栈 | 解决的问题与架构 |
 | :--- | :--- | :--- |
 | [**harnesser**](https://github.com/wooring12/harnesser) | Go | 单文件 CLI，提供跨 Agent 通用 Harness、无侵入仓库挂载、Argon2id+AES-256-GCM 密钥保险库与脱敏会话历史。 |
-| [**agent-console**](https://github.com/wooring12/agent-console) | Go · PostgreSQL | 将 LiteLLM 请求日志按 Agent 会话与工具调用维度索引可视化，并统一管理虚拟密钥的观测门户。 |
-| [**code-impact**](https://github.com/wooring12/code-impact) | Go · OpenSearch · SQLite | 结合混合检索与调用图分析代码变更影响面，用于验证 Agent 修改安全性的容器化工具。 |
-| [**agent-scratch**](https://github.com/wooring12/agent-scratch) | Rust · Axum · React · pgvector | 集成文档入库、混合检索、Agent 循环、沙箱运行与监控界面的执行环境。 |
-| [**dok3orchestrator**](https://github.com/wooring12/dok3orchestrator) | Go · MCP · A2A · ACP | 通过标准协议桥接 Claude Code、Codex、Antigravity、Hermes 等多 Agent CLI 的编排器 *(fork)*。 |
+| [**code-impact**](https://github.com/wooring12/code-impact) | Go · OpenSearch · SQLite | 结合混合检索与调用图分析代码变更影响面，用于验证 Agent 修改前后代码评审与 QA 安全性的容器化工具。 |
+| [**agent-console**](https://github.com/wooring12/agent-console) | Go · PostgreSQL | 将 LiteLLM 请求日志按 Agent 会话与工具调用维度索引可视化，并统一管理虚拟密钥与审计记录的观测门户。 |
+| [**agent-scratch**](https://github.com/wooring12/agent-scratch) | Rust · Axum · React · pgvector | 集成文档入库、混合检索、Agent 循环、沙箱 QA 运行时与监控界面的执行环境。 |
+| [**dok3orchestrator**](https://github.com/wooring12/dok3orchestrator) | Go · MCP · A2A · ACP | 通过标准协议桥接 Claude Code、Codex、Antigravity、Hermes 等多 Agent CLI，支持协作研发与交叉评审的编排器 *(fork)*。 |
 
 ### 知识管道与开发环境
 
@@ -78,7 +87,7 @@
 
 - **LLM Serving & Gateway:** `vLLM` · `SGLang` · `LiteLLM` · `KServe` · Quantization · OpenAI-compatible APIs
 - **Agentic Engineering:** `MCP` · `A2A` · `ACP` · `LangGraph` · Claude Code · Codex CLI · Antigravity CLI · Tool Calling / Structured Output
-- **DevOps & Infrastructure:** `Kubernetes` · `GPU Operator` · `Docker` · `Argo CD` · `Jenkins` · `GitLab` · `Harbor` · `Nginx` · `Linux` · `SBOM (CycloneDX)` · 物理隔离运维
+- **AI CI/CD, Security & QA:** `Kubernetes` · `GPU Operator` · `Docker` · `Argo CD` · `Jenkins (JCasC)` · `GitLab` · `Gitea` · `Harbor` · `gitleaks` · `SBOM (CycloneDX)` · Sandboxed QA · LLM-as-a-Judge · 物理隔离运维
 - **Knowledge & Data:** `PostgreSQL` · `pgvector` · `Neo4j` · `OpenSearch` · `Redis` · `SQLite` · Hybrid Retrieval · GraphRAG
 - **Languages & ML Core:** `Go` · `Python` · `Rust` · `TypeScript` · `Bash` · `SQL` · `PyTorch` · `Transformers` · `PEFT/LoRA` · `U-Net` · 生成模型（GAN/VAE/DDPM）
 
